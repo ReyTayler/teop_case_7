@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Partyshop — этап 1</title>
+<style>
+:root{color-scheme:light;--ink:#10283e;--muted:#425e75;--blue:#086ba7;--line:#d3e6f2;--pale:#eaf6ff}*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:18px/1.42 system-ui,"Segoe UI",sans-serif}.shell{min-height:100dvh;display:grid}main{display:grid;align-items:center;background:#f7fbff}section{width:min(1160px,100%);margin:auto;padding:32px clamp(60px,8vw,105px)}[hidden]{display:none!important}.cover{padding-block:clamp(64px,14vh,170px)}.tag{margin:0 0 .45rem;color:var(--blue);font-weight:700;font-size:.9rem}h1,h2,h3,p{margin:0}h1{font-size:clamp(3rem,9vw,7rem);line-height:1;letter-spacing:-.065em}h2{font-size:clamp(2rem,4.6vw,3.9rem);line-height:1.05;letter-spacing:-.045em;margin-bottom:1rem}h3{font-size:1.03rem;margin-bottom:.32rem}.lead{font-size:clamp(1.15rem,2.35vw,1.65rem);max-width:38ch;margin-top:1rem}.steps{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:2rem}.steps button{border:1px solid var(--line);border-radius:100px;background:white;color:var(--blue);padding:.45rem .8rem;font:inherit;font-size:.85rem;cursor:pointer}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem 1rem}.box{padding:.75rem 1rem;border:1px solid var(--line);background:white;border-radius:.55rem}.strip{margin-top:.8rem;padding:.7rem .95rem;border-left:4px solid #62b9eb;background:var(--pale)}.small{color:var(--muted);font-size:.82rem;margin-top:.65rem}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:.65rem}.stats strong{display:block;color:var(--blue);font-size:clamp(1.6rem,4vw,2.6rem);line-height:1.05}.stats span{font-size:.85rem}table{width:100%;border-collapse:collapse;font-size:clamp(.8rem,1.55vw,1.02rem);line-height:1.28}th,td{text-align:left;vertical-align:top;padding:.44rem .6rem;border-bottom:1px solid var(--line)}thead th{background:var(--pale);color:#155881}tbody th{font-weight:650}td.num{text-align:center;white-space:nowrap}.edge{position:fixed;top:0;bottom:0;width:clamp(40px,5vw,72px);background:transparent;color:var(--blue);border:0;cursor:pointer;z-index:2}.edge:hover,.edge:focus-visible{background:#e2f3ff}.edge:disabled{opacity:.22;cursor:default}.prev{left:0}.next{right:0}button:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}.chart{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;align-items:end;height:clamp(95px,20vh,160px);border-bottom:1px solid #8cb8d2;padding-top:8px}.bar{height:calc(var(--n) * 1%);border-radius:3px 3px 0 0;background:#93caed}.bar.mark{background:#147ab6}.axis{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-top:4px}.forecast{margin-top:.65rem}.forecast summary{cursor:pointer;color:var(--blue);font-size:.9rem}.forecast table{margin-top:.5rem}.scroll{overflow-x:auto}@media(max-width:660px){body{font-size:15px}section{padding:24px 45px}.grid{grid-template-columns:1fr}.box{padding:.55rem .65rem}.stats{gap:.3rem}.stats span{font-size:.74rem}th,td{padding:.32rem .25rem}table{overflow-wrap:anywhere}.edge{font-size:1.75rem}.strip{padding:.55rem .65rem}}@media print{.edge,.fullscreen,.steps{display:none}section[hidden]{display:block!important}section{break-after:page;min-height:85vh}main{display:block}}
+
+section{position:relative;padding-block:clamp(64px,8vh,110px)}
+.tag{display:flex;align-items:center;gap:.55rem}
+.step-icon{width:1.65rem;height:1.65rem;flex:none;padding:.24rem;background:var(--pale);border:1px solid var(--line);border-radius:.4rem}
+.cover .step-icon{width:2.2rem;height:2.2rem;padding:.35rem}
+.edge{display:grid;place-items:center;transition:background-color 180ms ease,color 180ms ease}
+.edge svg{width:26px;height:26px}.edge:disabled{background:transparent}
+.fullscreen{position:fixed;z-index:3;right:max(12px,calc(5vw + 10px));top:12px;width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:white;color:var(--blue);cursor:pointer;transition:background-color 180ms ease}
+.fullscreen:hover,.steps button:hover{background:var(--pale)}.fullscreen svg{width:23px;height:23px}
+.fullscreen .collapse,:fullscreen .fullscreen .expand{display:none}:fullscreen .fullscreen .collapse{display:block}
+main section :is(h1,h2)[tabindex="-1"]:focus{outline:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:fullscreen .shell,:fullscreen main{background:#f7fbff}
+@media(max-width:660px){section,.cover{padding-block:65px 32px}.edge svg{width:20px;height:20px}.fullscreen{right:45px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.kind{display:inline-block;margin-top:.22rem;color:var(--muted);font-size:.78em;font-weight:500}
+
+
+/* A shared presentation grid keeps headings aligned across slides. */
+main{align-items:start}
+main section{width:min(100%,1760px);min-height:100dvh;margin:0 auto;padding:clamp(58px,8vh,105px) clamp(60px,6vw,116px) clamp(32px,5vh,64px)}
+main .cover{padding-top:clamp(74px,12vh,155px)}
+.tag{font-size:clamp(.94rem,1.25vw,1.23rem);margin-bottom:.7rem}
+h2{font-size:clamp(2.05rem,3.45vw,4rem);margin-bottom:clamp(18px,3vh,34px)}
+main section{font-size:clamp(1rem,1.28vw,1.36rem)}
+h3{font-size:1.06em}
+.grid{gap:clamp(10px,1.4vw,24px)}
+.box{padding:clamp(12px,1.35vw,23px)}
+table{font-size:clamp(.93rem,1.13vw,1.25rem);line-height:1.35;background:#fff}
+th,td{padding:clamp(8px,1.2vh,15px) clamp(8px,1.06vw,20px)}
+.strip{margin-top:clamp(14px,2.4vh,26px);padding:.75em .9em}
+.small{font-size:.84em}
+.detail-grid{margin-top:clamp(14px,2.4vh,26px)}
+.detail-grid p{font-size:.92em}
+.cover-layout{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(22px,5vw,100px);align-items:start}
+.cover-map{display:grid;gap:.65em;border-left:2px solid var(--line);padding-left:1.4em;margin-top:.45em}
+.cover-map p{display:grid;gap:.12em}
+.cover-map span{color:var(--muted);font-size:.86em}
+.steps button{font-size:.82em}
+.chart{height:clamp(110px,20vh,225px)}
+.forecast summary{font-size:.86em}
+@media(max-width:760px){
+ main section,main .cover{padding:64px 43px 32px}
+ .cover-layout{grid-template-columns:1fr}
+ .cover-map{padding-left:1em}
+ table{font-size:.77rem}
+ th,td{padding:6px 4px}
+}
+@media print{
+ main section,main .cover{min-height:auto;padding:18px 24px}
+ table{font-size:10pt}
+ th,td{padding:4px 6px}
+}
+main,.shell,main section[aria-labelledby="model"]{min-width:0}
+main section[aria-labelledby="model"]{max-width:100%}
+.financial-table-frame{width:100%;min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;border:1px solid var(--line);border-radius:8px;background:#fff}
+.financial-table-frame table{min-width:1080px;margin:0}
+.financial-table-frame tr>:first-child{position:sticky;left:0;background:#fff;box-shadow:1px 0 var(--line)}
+.financial-table-frame thead tr>:first-child{background:var(--pale)}
+.financial-table-frame tbody td{white-space:nowrap}
+.financial-table-frame:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media print{
+ .financial-table-frame{overflow:visible}
+ .financial-table-frame table{min-width:0}
+ .financial-table-frame tbody td{white-space:normal}
+}
+</style></head><body><div class="shell">
+<main id="deck">
+<section aria-labelledby="start"><p class="tag">Этап 2</p><h2 id="start" tabindex="-1">Partyshop</h2><p class="lead">Операционная модель платформы для организации мероприятий в Казани</p><nav class="steps" aria-label="Шаги этапа"><button data-go="capacity">2.1 Мощность</button><button data-go="investment">2.2 Смета</button><button data-go="costs">2.3 Затраты</button><button data-go="revenue">2.4 Выручка</button><button data-go="model">План на 24 месяца</button></nav><div class="grid detail-grid"><div class="box"><h3>Базовый вариант</h3><p>Собственная платформа. Запуск в августе 2027 года, прогноз до июля 2029 года.</p></div><div class="box"><h3>Потребность на запуск</h3><p><strong>750 000 ₽</strong>, включая денежный резерв в размере 100 000 ₽.</p></div></div><p class="small">Расчёт основан на прогнозе этапа 1 и учебных допущениях этапа 2.</p></section>
+<section hidden aria-labelledby="capacity"><p class="tag">2.1 · Производственная программа</p><h2 id="capacity" tabindex="-1">Как Partyshop обрабатывает заказы</h2>
+<p>Единица продажи — один выполненный и подтверждённый заказ подрядчика через Partyshop. Подписки прогнозируются отдельно.</p>
+<div class="scroll"><table><thead><tr><th>Операция</th><th>Как выполняется</th><th>Когда подключается координатор</th></tr></thead><tbody>
+<tr><th scope="row">Заявка и подбор</th><td>Клиент заполняет заявку, платформа показывает исполнителей. Координатор помогает, когда подбор не срабатывает.</td><td>Только по обращению</td></tr>
+<tr><th scope="row">Согласование</th><td>Подрядчик подтверждает дату и условия. Координатор обрабатывает задержки и переносы.</td><td>Только в спорных или нестандартных случаях</td></tr>
+<tr><th scope="row">Выполнение</th><td>Подрядчик оказывает услугу в согласованное время. Partyshop отслеживает статус и обрабатывает исключения.</td><td>Только по обращению</td></tr>
+<tr><th scope="row">Подтверждение и комиссия</th><td>Платформа фиксирует завершение и начисляет комиссию. Координатор проверяет спорные статусы и начисления.</td><td>Только в спорных или нестандартных случаях</td></tr>
+
+</tbody></table></div>
+<p class="small">В штатном сценарии платформа проводит заказ по статусам автоматически, а клиент и подрядчик выполняют свои действия в интерфейсе. Координатор обрабатывает только исключения. Нагрузка для модели — 6 минут в среднем на выполненный заказ. Например, 20 обращений по 30 минут на 100 выполненных заказов дают 6 минут на заказ. Это учебное допущение: на пилоте считаем все обращения, включая отменённые заявки.</p>
+<nav class="steps" aria-label="Расчёты шага 2.1"><button data-go="resources">Расчёт мощности</button><button data-go="demand">Запуск и сезонность</button><button data-go="sales-plan">План продаж</button></nav></section>
+<section hidden aria-labelledby="resources"><p class="tag">2.1 · Производственная программа</p><h2 id="resources" tabindex="-1">Мощность по ресурсам</h2>
+<p>Платформа принимает заявки круглосуточно. Для команды заложен один дневной рабочий период по будням и 20 рабочих дней в расчётном месяце. Полезная доля выделенного времени — 75%. Остальные 25% отведены на внутренние задачи и перерывы.</p>
+<div class="scroll"><table><thead><tr><th>Ресурс</th><th>Доступ на единицу ресурса</th><th>Длительность на заказ</th><th>Мощность, заказов в месяц</th></tr></thead><tbody>
+<tr><th scope="row">1 координатор</th><td>20 дней × 2 ч × 75% = 30 полезных часов</td><td>6 мин в среднем на заказ, включая работу с исключениями</td><td>⌊30 ÷ 0,1⌋ = 300 заказов/мес.</td></tr>
+<tr><th scope="row">1 специалист поддержки</th><td>20 дней × 4 ч × 75% = 60 полезных часов</td><td>6 мин в среднем на техническую диагностику и устранение сбоев</td><td>⌊60 ÷ 0,1⌋ = 600 заказов/мес.</td></tr>
+<tr><th scope="row">Помещение</th><td>Команда работает удалённо. Площадки для мероприятий предоставляются по конкретному заказу.</td><td>Зависит от мероприятия</td><td>Для платформы отдельного лимита по помещению нет.</td></tr>
+<tr><th scope="row">Оборудование и инфраструктура</th><td>Рабочие компьютеры команды и облачный хостинг.</td><td>Измеряется нагрузочным тестом</td><td>Пропускная способность пока не измерена.</td></tr>
+
+</tbody></table></div>
+</section>
+<section hidden aria-labelledby="demand"><p class="tag">2.1 · Производственная программа</p><h2 id="demand" tabindex="-1">Запуск, рост и сезонность спроса</h2>
+<div class="grid"><div class="box"><h3>Запуск · август 2027</h3><p>Первый месяц работы. Из 260 потенциальных клиентов 10% оформляют заказ в модели. При двух заказах на клиента прогноз составляет <strong>52 заказа</strong>.</p></div>
+<div class="box"><h3>Постепенный рост</h3><p>По мере привлечения клиентской базы прогноз растёт до <strong>150 заказов к июлю 2028</strong> и <strong>260 к июлю 2029</strong>. В модели это отражено ростом конверсии с 10% до 50% при неизменной оценке доступной аудитории.</p></div>
+<div class="box"><h3>Сезонные спады</h3><p>После <strong>100 заказов в декабре 2027</strong> прогноз падает до <strong>70 в январе и феврале 2028</strong>. Во втором году после <strong>220 заказов в декабре 2028</strong> прогноз снижается до <strong>160 в январе и феврале 2029</strong>.</p></div></div>
+<p class="small"><strong>Один заказ</strong> — оплата услуг одного исполнителя.</p>
+<p class="small">Дата запуска, конверсия, повторные заказы и сезонность перенесены из прогноза этапа 1. Это допущения для планирования.</p>
+<nav class="steps" aria-label="План продаж"><button data-go="sales-plan">Помесячный план продаж</button></nav></section>
+<section hidden aria-labelledby="sales-plan"><p class="tag">2.1 · Производственная программа</p><h2 id="sales-plan" tabindex="-1">Спрос и план продаж на 24 месяца</h2>
+<p>План продаж на месяц равен меньшему из прогнозного спроса и мощности. В базовом сценарии спрос во всех месяцах укладывается в расчётный предел <strong>300 заказов в месяц</strong>, поэтому план продаж совпадает со спросом.</p>
+<details class="forecast" open><summary>Месяцы 1–12 · август 2027 — июль 2028</summary><div class="scroll"><table><thead><tr><th scope="col">Месяц</th><th scope="col">Спрос, заказов/мес.</th><th scope="col">Мощность, заказов/мес.</th><th scope="col">План продаж, заказов/мес.</th></tr></thead><tbody><tr><th scope="row">1 · Август 2027</th><td>52</td><td>300</td><td>52</td></tr><tr><th scope="row">2 · Сентябрь 2027</th><td>60</td><td>300</td><td>60</td></tr><tr><th scope="row">3 · Октябрь 2027</th><td>70</td><td>300</td><td>70</td></tr><tr><th scope="row">4 · Ноябрь 2027</th><td>80</td><td>300</td><td>80</td></tr><tr><th scope="row">5 · Декабрь 2027</th><td>100</td><td>300</td><td>100</td></tr><tr><th scope="row">6 · Январь 2028</th><td>70</td><td>300</td><td>70</td></tr><tr><th scope="row">7 · Февраль 2028</th><td>70</td><td>300</td><td>70</td></tr><tr><th scope="row">8 · Март 2028</th><td>96</td><td>300</td><td>96</td></tr><tr><th scope="row">9 · Апрель 2028</th><td>110</td><td>300</td><td>110</td></tr><tr><th scope="row">10 · Май 2028</th><td>120</td><td>300</td><td>120</td></tr><tr><th scope="row">11 · Июнь 2028</th><td>136</td><td>300</td><td>136</td></tr><tr><th scope="row">12 · Июль 2028</th><td>150</td><td>300</td><td>150</td></tr></tbody></table></div></details>
+<details class="forecast"><summary>Месяцы 13–24 · август 2028 — июль 2029</summary><div class="scroll"><table><thead><tr><th scope="col">Месяц</th><th scope="col">Спрос, заказов/мес.</th><th scope="col">Мощность, заказов/мес.</th><th scope="col">План продаж, заказов/мес.</th></tr></thead><tbody><tr><th scope="row">13 · Август 2028</th><td>160</td><td>300</td><td>160</td></tr><tr><th scope="row">14 · Сентябрь 2028</th><td>170</td><td>300</td><td>170</td></tr><tr><th scope="row">15 · Октябрь 2028</th><td>180</td><td>300</td><td>180</td></tr><tr><th scope="row">16 · Ноябрь 2028</th><td>190</td><td>300</td><td>190</td></tr><tr><th scope="row">17 · Декабрь 2028</th><td>220</td><td>300</td><td>220</td></tr><tr><th scope="row">18 · Январь 2029</th><td>160</td><td>300</td><td>160</td></tr><tr><th scope="row">19 · Февраль 2029</th><td>160</td><td>300</td><td>160</td></tr><tr><th scope="row">20 · Март 2029</th><td>200</td><td>300</td><td>200</td></tr><tr><th scope="row">21 · Апрель 2029</th><td>220</td><td>300</td><td>220</td></tr><tr><th scope="row">22 · Май 2029</th><td>230</td><td>300</td><td>230</td></tr><tr><th scope="row">23 · Июнь 2029</th><td>246</td><td>300</td><td>246</td></tr><tr><th scope="row">24 · Июль 2029</th><td>260</td><td>300</td><td>260</td></tr></tbody></table></div></details>
+</section>
+<section hidden aria-labelledby="sales-chart"><p class="tag">2.1 · Производственная программа</p><h2 id="sales-chart" tabindex="-1">Спрос и план продаж на графике</h2>
+<div class="scroll"><svg viewBox="0 0 1000 355" style="display:block;width:100%;min-width:630px;max-height:57vh" role="img" aria-labelledby="sales-chart-title sales-chart-caption">
+<title id="sales-chart-title">Спрос и план продаж с августа 2027 по июль 2029</title>
+<desc id="sales-chart-caption">Спрос и план продаж совпадают во всех 24 месяцах. Они растут с 52 до 260 заказов, со спадами в январе и феврале обоих лет.</desc>
+<g fill="#425e75" font-family="system-ui,sans-serif" font-size="15"><text x="76" y="23">Заказов в месяц</text><path d="M76 306H950" stroke="#d3e6f2"/><text x="64" y="311" text-anchor="end">0</text><path d="M76 262H950" stroke="#d3e6f2"/><text x="64" y="267" text-anchor="end">50</text><path d="M76 218H950" stroke="#d3e6f2"/><text x="64" y="223" text-anchor="end">100</text><path d="M76 174H950" stroke="#d3e6f2"/><text x="64" y="179" text-anchor="end">150</text><path d="M76 130H950" stroke="#d3e6f2"/><text x="64" y="135" text-anchor="end">200</text><path d="M76 86H950" stroke="#d3e6f2"/><text x="64" y="91" text-anchor="end">250</text><path d="M76 42H950" stroke="#d3e6f2"/><text x="64" y="47" text-anchor="end">300</text><text x="76" y="333" text-anchor="middle">Авг. 27</text><text x="228" y="333" text-anchor="middle">Дек. 27</text><text x="304" y="333" text-anchor="middle">Фев. 28</text><text x="494" y="333" text-anchor="middle">Июль 28</text><text x="684" y="333" text-anchor="middle">Дек. 28</text><text x="760" y="333" text-anchor="middle">Фев. 29</text><text x="950" y="333" text-anchor="middle">Июль 29</text></g>
+<polyline points="76,260.24 114,253.2 152,244.4 190,235.6 228,218 266,244.4 304,244.4 342,221.51999999999998 380,209.2 418,200.4 456,186.32 494,174 532,165.2 570,156.4 608,147.6 646,138.8 684,112.4 722,165.2 760,165.2 798,130 836,112.4 874,103.6 912,89.52000000000001 950,77.19999999999999" fill="none" stroke="#086ba7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="76" cy="260.24" r="4.5" fill="#fff" stroke="#10283e" stroke-width="2"/><circle cx="114" cy="253.2" r="4.5" fill="#fff" stroke="#10283e" stroke-width="2"/><circle cx="152" cy="244.4" r="4.5" fill="#fff" stroke="#10283e" stroke-width="2"/><circle cx="190" cy="235.6" r="4.5" fill="#fff" stroke="#10283e" stroke-width="2"/><circle cx="228" cy="218" r="4.5" fill="#fff" stroke="#10283e" stroke-width="2"/><circle cx="266" cy="244.4" r="4.5" fill="#fff" stroke="#10283e" stroke-width="2"/><circle cx="304" cy="244.4" r="4.5" fill="#fff" stroke="#10283e" stroke-width="2"/><circle cx="342" cy="221.51999999999998" r="4.5" fill="#fff" stroke="#10283e" stroke-width="2"/><circle cx="380" cy="209.2" r="4.5" fill="#fff" stroke="#10283e" stroke-width="2"/><circle cx="418" cy="200.4" r="4.5" fill="#fff" stroke="#10283e" stroke-width="2"/><circle cx="456" cy="186.32" r="4.5" fill="#fff" stroke="#10283e" stroke-width="2"/><circle cx="494" cy="174" r="4.5" fill="#fff" stroke="#10283e" stroke-width="2"/><circle cx="532" cy="165.2" r="4.5" fill="#fff" stroke="#10283e" stroke-width="2"/><circle cx="570" cy="156.4" r="4.5" fill="#fff" stroke="#10283e" stroke-width="2"/><circle cx="608" cy="147.6" r="4.5" fill="#fff" stroke="#10283e" stroke-width="2"/><circle cx="646" cy="138.8" r="4.5" fill="#fff" stroke="#10283e" stroke-width="2"/><circle cx="684" cy="112.4" r="4.5" fill="#fff" stroke="#10283e" stroke-width="2"/><circle cx="722" cy="165.2" r="4.5" fill="#fff" stroke="#10283e" stroke-width="2"/><circle cx="760" cy="165.2" r="4.5" fill="#fff" stroke="#10283e" stroke-width="2"/><circle cx="798" cy="130" r="4.5" fill="#fff" stroke="#10283e" stroke-width="2"/><circle cx="836" cy="112.4" r="4.5" fill="#fff" stroke="#10283e" stroke-width="2"/><circle cx="874" cy="103.6" r="4.5" fill="#fff" stroke="#10283e" stroke-width="2"/><circle cx="912" cy="89.52000000000001" r="4.5" fill="#fff" stroke="#10283e" stroke-width="2"/><circle cx="950" cy="77.19999999999999" r="4.5" fill="#fff" stroke="#10283e" stroke-width="2"/>
+</svg></div>
+<p><span style="color:#086ba7" aria-hidden="true">━━</span> Спрос <span style="margin-left:1.5em" aria-hidden="true">○</span> План продаж</p>
+<p class="small">Точки плана продаж лежат на линии спроса. Во всех 24 месяцах спрос укладывается в расчётную мощность в 300 заказов в месяц.</p>
+<nav class="steps" aria-label="Данные графика"><button data-go="sales-plan">Помесячная таблица</button></nav></section>
+<section hidden aria-labelledby="investment"><p class="tag">2.2 · Инвестиции</p><h2 id="investment" tabindex="-1">Смета до запуска</h2><div class="scroll"><table><thead><tr><th scope="col">Статья</th><th scope="col">Расчёт</th><th scope="col">Сумма</th><th scope="col">Основание</th></tr></thead><tbody><tr><th scope="row">Разработка платформы</th><td>400 ч × 1 500 ₽</td><td>600 000 ₽</td><td>Оценка варианта А из этапа 1</td></tr><tr><th scope="row">Подготовка документов</th><td>1 пакет × 15 000 ₽</td><td>15 000 ₽</td><td>Бюджетное допущение</td></tr><tr><th scope="row">Подготовка каталога</th><td>1 пакет работ × 20 000 ₽</td><td>20 000 ₽</td><td>Бюджетное допущение</td></tr><tr><th scope="row">Кампания к запуску</th><td>1 кампания × 15 000 ₽</td><td>15 000 ₽</td><td>Бюджетное допущение</td></tr><tr><th scope="row">Первоначальный оборотный капитал</th><td>Оплата в месяц оказания, без запасов</td><td>0 ₽</td><td>Допущение о расчётах</td></tr><tr><th scope="row">Денежный резерв</th><td>2 × 50 000 ₽</td><td>100 000 ₽</td><td>Два месяца постоянных расходов</td></tr><tr><th scope="row">Потребность к запуску</th><td></td><td>750 000 ₽</td><td>650 000 ₽ выплат + 100 000 ₽ резерва</td></tr></tbody></table></div><p class="small">В модели разработка показана как капитальное вложение. Порядок учёта и коммерческие предложения по статьям предстоит подтвердить. Резерв остаётся на счёте, его достаточность проверяется в этапе 3.</p></section>
+<section hidden aria-labelledby="payments"><p class="tag">2.2 · Инвестиции</p><h2 id="payments" tabindex="-1">Календарь оплат</h2><div class="scroll"><table><thead><tr><th scope="col">До запуска</th><th scope="col">Разработка</th><th scope="col">Пусковые работы</th><th scope="col">Всего выплат</th></tr></thead><tbody><tr><th scope="row">Апрель 2027</th><td>150 000 ₽</td><td>—</td><td>150 000 ₽</td></tr><tr><th scope="row">Май 2027</th><td>150 000 ₽</td><td>—</td><td>150 000 ₽</td></tr><tr><th scope="row">Июнь 2027</th><td>150 000 ₽</td><td>15 000 ₽</td><td>165 000 ₽</td></tr><tr><th scope="row">Июль 2027</th><td>150 000 ₽</td><td>35 000 ₽</td><td>185 000 ₽</td></tr><tr><th scope="row">Итого</th><td>600 000 ₽</td><td>50 000 ₽</td><td>650 000 ₽</td></tr></tbody></table></div><p>Разработку условно оплачиваем четырьмя равными частями. Документы закладываем на июнь, подготовку каталога и кампанию запуска — на июль. К началу августа нужен остаток 100 000 ₽.</p></section>
+<section hidden aria-labelledby="costs"><p class="tag">2.3 · Затраты и персонал</p><h2 id="costs" tabindex="-1">50 000 ₽ в месяц + 160 ₽ на заказ</h2>
+<div class="scroll"><table><thead><tr><th>Статья</th><th>Расчёт</th><th>Расход</th></tr></thead><tbody>
+<tr><th scope="row">Техподдержка · подряд</th><td>500 ₽ за решённую заявку × 20%</td><td>100 ₽/заказ</td></tr>
+<tr><th scope="row">Координация · подряд</th><td>300 ₽ за решённую заявку × 20%</td><td>60 ₽/заказ</td></tr>
+
+<tr><th scope="row">Инфраструктура</th><td>Хостинг и базовые сервисы</td><td>20 000 ₽/мес.</td></tr>
+<tr><th scope="row">Маркетинг</th><td>Текущие кампании</td><td>25 000 ₽/мес.</td></tr>
+<tr><th scope="row">Администрирование</th><td>Бухгалтерское сопровождение</td><td>5 000 ₽/мес.</td></tr>
+</tbody></table></div><p class="small">В модели 20% — вероятность возникновения заявки по одному заказу для каждой роли.</p></section>
+<section hidden aria-labelledby="revenue"><p class="tag">2.4 · Выручка</p><h2 id="revenue" tabindex="-1">Комиссия и премиум-подписка</h2><div class="scroll"><table><thead><tr><th scope="col">Источник дохода</th><th scope="col">Тариф</th><th scope="col">Расчётный объём</th></tr></thead><tbody><tr><th scope="row">Заказ дешевле 10 000 ₽</th><td>250 ₽</td><td>30% заказов</td></tr><tr><th scope="row">Заказ от 10 000 до 100 000 ₽</th><td>875 ₽</td><td>60% заказов</td></tr><tr><th scope="row">Заказ дороже 100 000 ₽</th><td>1 000 ₽</td><td>10% заказов</td></tr><tr><th scope="row">Оплаченная подписка</th><td>399 ₽/мес.</td><td>5 → 90 в месяц по прогнозу этапа 1</td></tr></tbody></table></div></section>
+<section hidden aria-labelledby="model"><p class="tag">2.4 · Операционный результат</p><h2 id="model" tabindex="-1">План на 24 месяца</h2><p>Месяц 1 — август 2027 года, месяц 24 — июль 2029 года. Суммы в рублях. Штатный ФОТ во всех месяцах равен нулю. Оплата техподдержки и координатора включена в переменные затраты.</p><p class="small">Маржинальный доход = выручка − переменные затраты. EBITDA = выручка − OPEX. Колонки с тарифами показывают число заказов по каждой комиссии.</p><details class="forecast" open><summary id="financial-year-one">Месяцы 1–12</summary><div class="scroll financial-table-frame" tabindex="0" role="region" aria-labelledby="financial-year-one"><table><thead><tr><th scope="col">Мес.</th><th scope="col">Спрос</th><th scope="col">Мощность, заказов/мес.</th><th scope="col">Заказы</th><th scope="col">250 ₽</th><th scope="col">875 ₽</th><th scope="col">1 000 ₽</th><th scope="col">Подписки</th><th scope="col">Выручка</th><th scope="col">Техподдержка</th><th scope="col">Координация</th><th scope="col">Перем. всего</th><th scope="col">Пост.</th><th scope="col">OPEX</th><th scope="col">Марж. доход</th><th scope="col">EBITDA</th></tr></thead><tbody><tr><th scope="row">1</th><td>52</td><td>300</td><td>52</td><td>16</td><td>31</td><td>5</td><td>5</td><td>38 120</td><td>5 200</td><td>3 120</td><td>8 320</td><td>50 000</td><td>58 320</td><td>29 800</td><td>−20 200</td></tr><tr><th scope="row">2</th><td>60</td><td>300</td><td>60</td><td>18</td><td>36</td><td>6</td><td>8</td><td>45 192</td><td>6 000</td><td>3 600</td><td>9 600</td><td>50 000</td><td>59 600</td><td>35 592</td><td>−14 408</td></tr><tr><th scope="row">3</th><td>70</td><td>300</td><td>70</td><td>21</td><td>42</td><td>7</td><td>10</td><td>52 990</td><td>7 000</td><td>4 200</td><td>11 200</td><td>50 000</td><td>61 200</td><td>41 790</td><td>−8 210</td></tr><tr><th scope="row">4</th><td>80</td><td>300</td><td>80</td><td>24</td><td>48</td><td>8</td><td>12</td><td>60 788</td><td>8 000</td><td>4 800</td><td>12 800</td><td>50 000</td><td>62 800</td><td>47 988</td><td>−2 012</td></tr><tr><th scope="row">5</th><td>100</td><td>300</td><td>100</td><td>30</td><td>60</td><td>10</td><td>16</td><td>76 384</td><td>10 000</td><td>6 000</td><td>16 000</td><td>50 000</td><td>66 000</td><td>60 384</td><td>10 384</td></tr><tr><th scope="row">6</th><td>70</td><td>300</td><td>70</td><td>21</td><td>42</td><td>7</td><td>12</td><td>53 788</td><td>7 000</td><td>4 200</td><td>11 200</td><td>50 000</td><td>61 200</td><td>42 588</td><td>−7 412</td></tr><tr><th scope="row">7</th><td>70</td><td>300</td><td>70</td><td>21</td><td>42</td><td>7</td><td>12</td><td>53 788</td><td>7 000</td><td>4 200</td><td>11 200</td><td>50 000</td><td>61 200</td><td>42 588</td><td>−7 412</td></tr><tr><th scope="row">8</th><td>96</td><td>300</td><td>96</td><td>28</td><td>58</td><td>10</td><td>20</td><td>75 730</td><td>9 600</td><td>5 760</td><td>15 360</td><td>50 000</td><td>65 360</td><td>60 370</td><td>10 370</td></tr><tr><th scope="row">9</th><td>110</td><td>300</td><td>110</td><td>33</td><td>66</td><td>11</td><td>25</td><td>86 975</td><td>11 000</td><td>6 600</td><td>17 600</td><td>50 000</td><td>67 600</td><td>69 375</td><td>19 375</td></tr><tr><th scope="row">10</th><td>120</td><td>300</td><td>120</td><td>36</td><td>72</td><td>12</td><td>30</td><td>95 970</td><td>12 000</td><td>7 200</td><td>19 200</td><td>50 000</td><td>69 200</td><td>76 770</td><td>26 770</td></tr><tr><th scope="row">11</th><td>136</td><td>300</td><td>136</td><td>40</td><td>82</td><td>14</td><td>35</td><td>109 715</td><td>13 600</td><td>8 160</td><td>21 760</td><td>50 000</td><td>71 760</td><td>87 955</td><td>37 955</td></tr><tr><th scope="row">12</th><td>150</td><td>300</td><td>150</td><td>45</td><td>90</td><td>15</td><td>40</td><td>120 960</td><td>15 000</td><td>9 000</td><td>24 000</td><td>50 000</td><td>74 000</td><td>96 960</td><td>46 960</td></tr></tbody></table></div></details><details class="forecast"><summary id="financial-year-two">Месяцы 13–24</summary><div class="scroll financial-table-frame" tabindex="0" role="region" aria-labelledby="financial-year-two"><table><thead><tr><th scope="col">Мес.</th><th scope="col">Спрос</th><th scope="col">Мощность, заказов/мес.</th><th scope="col">Заказы</th><th scope="col">250 ₽</th><th scope="col">875 ₽</th><th scope="col">1 000 ₽</th><th scope="col">Подписки</th><th scope="col">Выручка</th><th scope="col">Техподдержка</th><th scope="col">Координация</th><th scope="col">Перем. всего</th><th scope="col">Пост.</th><th scope="col">OPEX</th><th scope="col">Марж. доход</th><th scope="col">EBITDA</th></tr></thead><tbody><tr><th scope="row">13</th><td>160</td><td>300</td><td>160</td><td>48</td><td>96</td><td>16</td><td>45</td><td>129 955</td><td>16 000</td><td>9 600</td><td>25 600</td><td>50 000</td><td>75 600</td><td>104 355</td><td>54 355</td></tr><tr><th scope="row">14</th><td>170</td><td>300</td><td>170</td><td>51</td><td>102</td><td>17</td><td>50</td><td>138 950</td><td>17 000</td><td>10 200</td><td>27 200</td><td>50 000</td><td>77 200</td><td>111 750</td><td>61 750</td></tr><tr><th scope="row">15</th><td>180</td><td>300</td><td>180</td><td>54</td><td>108</td><td>18</td><td>55</td><td>147 945</td><td>18 000</td><td>10 800</td><td>28 800</td><td>50 000</td><td>78 800</td><td>119 145</td><td>69 145</td></tr><tr><th scope="row">16</th><td>190</td><td>300</td><td>190</td><td>57</td><td>114</td><td>19</td><td>60</td><td>156 940</td><td>19 000</td><td>11 400</td><td>30 400</td><td>50 000</td><td>80 400</td><td>126 540</td><td>76 540</td></tr><tr><th scope="row">17</th><td>220</td><td>300</td><td>220</td><td>66</td><td>132</td><td>22</td><td>65</td><td>179 935</td><td>22 000</td><td>13 200</td><td>35 200</td><td>50 000</td><td>85 200</td><td>144 735</td><td>94 735</td></tr><tr><th scope="row">18</th><td>160</td><td>300</td><td>160</td><td>48</td><td>96</td><td>16</td><td>50</td><td>131 950</td><td>16 000</td><td>9 600</td><td>25 600</td><td>50 000</td><td>75 600</td><td>106 350</td><td>56 350</td></tr><tr><th scope="row">19</th><td>160</td><td>300</td><td>160</td><td>48</td><td>96</td><td>16</td><td>50</td><td>131 950</td><td>16 000</td><td>9 600</td><td>25 600</td><td>50 000</td><td>75 600</td><td>106 350</td><td>56 350</td></tr><tr><th scope="row">20</th><td>200</td><td>300</td><td>200</td><td>60</td><td>120</td><td>20</td><td>65</td><td>165 935</td><td>20 000</td><td>12 000</td><td>32 000</td><td>50 000</td><td>82 000</td><td>133 935</td><td>83 935</td></tr><tr><th scope="row">21</th><td>220</td><td>300</td><td>220</td><td>66</td><td>132</td><td>22</td><td>70</td><td>181 930</td><td>22 000</td><td>13 200</td><td>35 200</td><td>50 000</td><td>85 200</td><td>146 730</td><td>96 730</td></tr><tr><th scope="row">22</th><td>230</td><td>300</td><td>230</td><td>69</td><td>138</td><td>23</td><td>75</td><td>190 925</td><td>23 000</td><td>13 800</td><td>36 800</td><td>50 000</td><td>86 800</td><td>154 125</td><td>104 125</td></tr><tr><th scope="row">23</th><td>246</td><td>300</td><td>246</td><td>73</td><td>148</td><td>25</td><td>80</td><td>204 670</td><td>24 600</td><td>14 760</td><td>39 360</td><td>50 000</td><td>89 360</td><td>165 310</td><td>115 310</td></tr><tr><th scope="row">24</th><td>260</td><td>300</td><td>260</td><td>78</td><td>156</td><td>26</td><td>90</td><td>217 910</td><td>26 000</td><td>15 600</td><td>41 600</td><td>50 000</td><td>91 600</td><td>176 310</td><td>126 310</td></tr></tbody></table></div></details></section>
+<section hidden aria-labelledby="operating-chart"><p class="tag">2.4 · Операционный результат</p><h2 id="operating-chart" tabindex="-1">Операционные результаты на графике</h2>
+<div class="scroll"><svg viewBox="0 0 995 342" style="display:block;width:100%;min-width:630px;max-height:57vh" role="img" aria-labelledby="operating-chart-title operating-chart-desc">
+<title id="operating-chart-title">Выручка, OPEX, маржинальный доход и EBITDA за 24 месяца</title>
+<desc id="operating-chart-desc">EBITDA впервые становится положительной в месяце 5 и достигает 126 310 рублей в месяце 24. Точные значения приведены в помесячной таблице.</desc>
+<g fill="#425e75" font-family="system-ui,sans-serif" font-size="15"><text x="71" y="23">тыс. ₽ в месяц</text><path d="M71 300H945" stroke="#d3e6f2"/><text x="60" y="305" text-anchor="end">-50</text><path d="M71 257H945" stroke="#7896aa"/><text x="60" y="262" text-anchor="end">0</text><path d="M71 214H945" stroke="#d3e6f2"/><text x="60" y="219" text-anchor="end">50</text><path d="M71 171H945" stroke="#d3e6f2"/><text x="60" y="176" text-anchor="end">100</text><path d="M71 128H945" stroke="#d3e6f2"/><text x="60" y="133" text-anchor="end">150</text><path d="M71 85H945" stroke="#d3e6f2"/><text x="60" y="90" text-anchor="end">200</text><path d="M71 42H945" stroke="#d3e6f2"/><text x="60" y="47" text-anchor="end">250</text><text x="71" y="325" text-anchor="middle">Авг. 27</text><text x="223" y="325" text-anchor="middle">Дек. 27</text><text x="299" y="325" text-anchor="middle">Фев. 28</text><text x="489" y="325" text-anchor="middle">Июль 28</text><text x="679" y="325" text-anchor="middle">Дек. 28</text><text x="755" y="325" text-anchor="middle">Фев. 29</text><text x="945" y="325" text-anchor="middle">Июль 29</text></g>
+<polyline points="71,224.2 109,218.1 147,211.4 185,204.7 223,191.3 261,210.7 299,210.7 337,191.9 375,182.2 413,174.5 451,162.6 489,153 527,145.2 565,137.5 603,129.8 641,122 679,102.3 717,143.5 755,143.5 793,114.3 831,100.5 869,92.8 907,81 945,69.6" fill="none" stroke="#086ba7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="71,206.8 109,205.7 147,204.4 185,203 223,200.2 261,204.4 299,204.4 337,200.8 375,198.9 413,197.5 451,195.3 489,193.4 527,192 565,190.6 603,189.2 641,187.9 679,183.7 717,192 755,192 793,186.5 831,183.7 869,182.4 907,180.2 945,178.2" fill="none" stroke="#ad4928" stroke-width="3.5" stroke-dasharray="8 5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="71,231.4 109,226.4 147,221.1 185,215.7 223,205.1 261,220.4 299,220.4 337,205.1 375,197.3 413,191 451,181.4 489,173.6 527,167.3 565,160.9 603,154.5 641,148.2 679,132.5 717,165.5 755,165.5 793,141.8 831,130.8 869,124.5 907,114.8 945,105.4" fill="none" stroke="#654b88" stroke-width="3.5" stroke-dasharray="3 5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="71,274.4 109,269.4 147,264.1 185,258.7 223,248.1 261,263.4 299,263.4 337,248.1 375,240.3 413,234 451,224.4 489,216.6 527,210.3 565,203.9 603,197.5 641,191.2 679,175.5 717,208.5 755,208.5 793,184.8 831,173.8 869,167.5 907,157.8 945,148.4" fill="none" stroke="#12664b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>
+<p><span style="display:inline-flex;align-items:center;gap:.45em;margin-right:1.1em"><svg width="26" height="10" aria-hidden="true"><path d="M1 5H25" stroke="#086ba7" stroke-width="3" /></svg>Выручка</span><span style="display:inline-flex;align-items:center;gap:.45em;margin-right:1.1em"><svg width="26" height="10" aria-hidden="true"><path d="M1 5H25" stroke="#ad4928" stroke-width="3" stroke-dasharray="8 5"/></svg>OPEX</span><span style="display:inline-flex;align-items:center;gap:.45em;margin-right:1.1em"><svg width="26" height="10" aria-hidden="true"><path d="M1 5H25" stroke="#654b88" stroke-width="3" stroke-dasharray="3 5"/></svg>Маржинальный доход</span><span style="display:inline-flex;align-items:center;gap:.45em;margin-right:1.1em"><svg width="26" height="10" aria-hidden="true"><path d="M1 5H25" stroke="#12664b" stroke-width="3" /></svg>EBITDA</span></p>
+<p class="small">EBITDA впервые становится положительной в 5-м месяце. К 24-му месяцу она достигает 126 310 ₽.</p>
+</section>
+<section hidden aria-labelledby="result"><p class="tag">Контрольная точка 2</p><h2 id="result" tabindex="-1">Операционный результат по годам</h2><div class="scroll"><table><thead><tr><th scope="col">Период</th><th scope="col">Заказы</th><th scope="col">Выручка</th><th scope="col">OPEX</th><th scope="col">Маржинальный доход</th><th scope="col">EBITDA</th></tr></thead><tbody><tr><th scope="row">Месяцы 1–12</th><td>1 114</td><td>870 400 ₽</td><td>778 240 ₽</td><td>692 160 ₽</td><td>92 160 ₽</td></tr><tr><th scope="row">Месяцы 13–24</th><td>2 396</td><td>1 978 995 ₽</td><td>983 360 ₽</td><td>1 595 635 ₽</td><td>995 635 ₽</td></tr></tbody></table></div><p class="strip">Положительная EBITDA впервые появляется в месяце 5. В месяце 24 она составляет 126 310 ₽. За 24 месяца совокупная EBITDA составляет 1 087 795 ₽.</p></section></main><button class="edge prev" id="prev" aria-label="Предыдущий слайд"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button class="edge next" id="next" aria-label="Следующий слайд"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><button class="fullscreen" id="fullscreen" type="button" aria-label="Включить полноэкранный режим" title="Полноэкранный режим (F)"><svg class="expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg><svg class="collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h5V3m13 5h-5V3M8 21v-5H3m13 5v-5h5"/></svg></button><span class="sr-only" id="position" aria-live="polite"></span></div>
+<script>
+const slides=[...document.querySelectorAll('main section')];
+const prev=document.querySelector('#prev');
+const next=document.querySelector('#next');
+const position=document.querySelector('#position');
+const fullscreen=document.querySelector('#fullscreen');
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+let index=0;
+let transition;
+async function toggleFullscreen(){
+  try{
+    if(document.fullscreenElement) await document.exitFullscreen();
+    else if(document.fullscreenEnabled) await document.documentElement.requestFullscreen();
+    else position.textContent='Полноэкранный режим недоступен. Используйте полноэкранный режим браузера.';
+  }catch{
+    position.textContent='Полноэкранный режим недоступен в этом окне.';
+  }
+}
+if(!document.fullscreenEnabled){
+  fullscreen.title='Полноэкранный режим окна браузера (F11)';
+}
+fullscreen.addEventListener('click',toggleFullscreen);
+document.addEventListener('fullscreenchange',()=>{
+  const active=Boolean(document.fullscreenElement);
+  const label=active?'Выйти из полноэкранного режима':'Включить полноэкранный режим';
+  fullscreen.setAttribute('aria-label',label);
+  fullscreen.title=label+' (F)';
+});
+function show(target,focus=false){
+  const previous=index;
+  index=Math.min(slides.length-1,Math.max(0,target));
+  slides.forEach((slide,i)=>{slide.hidden=i!==index;});
+  position.textContent=(index+1)+' / '+slides.length;
+  prev.disabled=index===0;
+  next.disabled=index===slides.length-1;
+  if(previous!==index && !reducedMotion.matches){
+    transition?.cancel();
+    const offset=index>previous?16:-16;
+    transition=slides[index].animate(
+      [{opacity:0,transform:'translateX('+offset+'px)'},{opacity:1,transform:'translateX(0)'}],
+      {duration:280,easing:'cubic-bezier(.2,.7,.25,1)'}
+    );
+  }
+  if(focus){
+    window.scrollTo(0,0);
+    slides[index].querySelector('h1,h2').focus({preventScroll:true});
+  }
+}
+prev.addEventListener('click',()=>show(index-1,true));
+next.addEventListener('click',()=>show(index+1,true));
+document.querySelectorAll('[data-go]').forEach(button=>{
+  const target=slides.findIndex(slide=>slide.getAttribute('aria-labelledby')===button.dataset.go);
+  button.addEventListener('click',()=>show(target,true));
+});
+document.addEventListener('keydown',event=>{
+  if(event.altKey||event.ctrlKey||event.metaKey)return;
+  if((event.code==='KeyF'||event.key.toLowerCase()==='f') && !event.repeat){
+    event.preventDefault();
+    toggleFullscreen();
+    return;
+  }
+  const target={ArrowLeft:index-1,ArrowRight:index+1,Home:0,End:slides.length-1}[event.key];
+  if(target!==undefined){
+    event.preventDefault();
+    show(target,true);
+  }
+});
+show(0);
+</script></body></html>
